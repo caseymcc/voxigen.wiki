@@ -10,14 +10,14 @@ voxigen assumes a world where X/Y are the planes of the terrain and Z is the hei
 ### Main classes:
 RegularGrid<typename _Cell, size_t _ChunkSizeX=64, size_t _ChunkSizeY=64, size_t _ChunkSizeZ=64, size_t _RegionSizeX=16, size_t _RegionSizeY=16, size_t _RegionSizeZ=16, bool _Thread=true>
 
-_Cell - is a struct/class that the grid will use for each voxel
-_ChunkSizeX
-_ChunkSizeY -  Compile time chunk size
-_ChunkSizeZ
-_RegionSizeX
-_RegionSizeY -  Compile time region size
-_RegionSizeZ
-_Thread - class will create its own load/read/write/generate thread
+* _Cell - is a struct/class that the grid will use for each voxel
+* _ChunkSizeX
+* _ChunkSizeY -  Compile time chunk size
+* _ChunkSizeZ
+* _RegionSizeX
+* _RegionSizeY -  Compile time region size
+* _RegionSizeZ
+* _Thread - class will create its own load/read/write/generate thread
 
 
 ### Threading:
