@@ -30,9 +30,9 @@ All thread requests are queued into a local vector and a single lock per main_th
 There is no per chunk locking, the thread safety is handled by the status field of each chunk and again only controlled from the main_thread
 
 Current threads in operation
-main_thread - rendering and chunks status updates
-io_thread - handles generating/reading/writing of chunks and regions
-meshing_thread - handles meshing of chunks and regions
+* main_thread - rendering and chunks status updates
+* io_thread - handles generating/reading/writing of chunks and regions
+* meshing_thread - handles meshing of chunks and regions
 
 ### Active Volume
 class ActiveVolume 
