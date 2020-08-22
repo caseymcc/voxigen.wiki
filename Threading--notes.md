@@ -1,4 +1,4 @@
-Just some ramblings on the though process of the threading model (explained to someone else).
+Just some ramblings on the though process of the threading model (explained to someone else in chat).
 
 First thing to hit there would be threading the generation and meshing (and gpu upload). However threading comes with a lot of caveats. The data has to be guarded from multiple threads acting on it at the same time. The simplest threading that most add is to mutex the voxel data and pass the chunks off to another thread to process. This comes with a lot of performance hits.
 
