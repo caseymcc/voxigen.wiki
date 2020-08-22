@@ -20,7 +20,7 @@ RegularGrid<typename _Cell, size_t _ChunkSizeX=64, size_t _ChunkSizeY=64, size_t
 * _Thread - class will create its own load/read/write/generate thread
 
 
-### Threading:
+### Threading: ([see notes for more](https://github.com/caseymcc/voxigen/wiki/Threading--notes))
 voxigen works with a rather simplistic threading system. 
 
 First off all status updates to chunks are handled in the main_thread, before a chunk is handed off to worker_thread is status is changed by the main thread and can not be given to another thread till the it is returned to the main thread.
@@ -49,7 +49,7 @@ Is used to store information about what chunks are available around the player. 
 class SimpleRenderer
 uses and ActiveVolume and renderer(Chunk and Region) to display chunk information around the player. It also handles the request for meshing and the upload of meshes to the gpu.
 
-*note on mesh upload, mesh are requested for upload but are not immediately used as opengl does not have notifications for when the upload is complete. Therefore in order to get around possible stall issues the meshes are not used for at least 2 frames after the upload has been acknowledged by the driver.
+*note on mesh upload, mesh are requested for upload but are not immediately used as opengl does not have notifications for when the upload is complete. Therefore in order to get around possible stall issues the meshes are not used for at least 2 frames after the upload has been acknowledged by the driver. ([see notes for more](https://github.com/caseymcc/voxigen/wiki/GPU-upload-and-stalls))
 
 ### Generators
 Currently there is only one generator available.
