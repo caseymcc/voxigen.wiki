@@ -8,3 +8,42 @@ So what I would do is rather than a mutex for the data I would use a flag owned 
 From the thread side it would just loop, lock the threadMutex copy the threadQueueProcessChunks to a local queue threadLocalQueueProcessChunks and copy threadLocalQueueProcessedChunks  to threadQueueProcessedChunks and release the lock. From there the thread can work on all the chunks in its local queue, pushing completed ones into threadLocalQueueProcessedChunks and occasionally taking the threadMutex lock to update the  queues.
 
 This way the main loop really only ever needs to take a single mutex lock per frame to start and collect processed chunks. Also anything in the main thread can access or edit the chunk data if the flag owned is true.
+
+I have main thread (which handles game state and rendering), process thread (which handles the queues for the thread pool and io thread, it also orders the requests based on distance from player and request type) with a threadpool (generally the number physical cores - (1 or 2)) that execute the requests and an IO thread. I have the following requests:
+```
+enum Type
+{
+    UpdatePos, //handled by process thread
+    GenerateRegion, //handled by threadpool
+    CancelGenerateRegion, //handled by process thread
+    Generate, //handled by threadpool
+    CancelGenerate, //handled by process thread
+    Read, //handled by IO thread
+    CancelRead, //handled by process thread
+    Write, //handled by IO thread
+    CancelWrite, //handled by process thread
+    Mesh, //handled by threadpool
+    CancelMesh, //handled by process thread
+    MeshReturn //handled by process thread
+};
+```
+each request type has a priority, 
+```
+namespace Priority
+{
+const size_t CancelRead=10;
+const size_t CancelWrite=10;
+const size_t CancelGenerate=10;
+const size_t CancelMesh=10;
+const size_t MeshReturn=10;
+
+const size_t UpdatePos=15;
+
+const size_t Read=25;
+const size_t Generate=25;
+const size_t Mesh=25;
+
+const size_t Write=50;
+}
+```
+with the lower the number meaning the higher the priority
