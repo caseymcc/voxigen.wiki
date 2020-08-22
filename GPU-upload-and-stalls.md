@@ -1,4 +1,4 @@
-More ramblings (from dicord).
+More ramblings (from discord).
 
 The next thing to hit the stutter would be making sure data uploaded to the gpu is there before you try to use it. One of the issues of opengl that vulkan was designed to fix is that you never know when a buffer (texture, vertex, etc...) has actually been uploaded to the gpu. If you ever try to draw a primitive that needs the buffer and the buffer is not ready yet the gpu will stall till it is ready, causing a stutter. When you request an upload through opengl what you have actually done is requested from the gpu driver that you want to move the data. The driver then schedules the operation among all the other requests that it gets (all handled on the cpu although gpu scheduling is now available in newer drivers on windows). You can add sync barriers to identify that the driver has actually started the request (not just scheduled) but it does not have a means of determining when the transfer is actually complete.
 
